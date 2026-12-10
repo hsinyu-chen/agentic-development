@@ -1,0 +1,7 @@
+{
+  "name": "review",
+  "description": "Read-only review subagents (proposal-review before a decision, diff-review before a commit, self-review before a pull request) plus the shared engineering, review, design-change and coordination rules they apply.",
+  "author": {
+    "name": "hsinyu-chen"
+  }
+}

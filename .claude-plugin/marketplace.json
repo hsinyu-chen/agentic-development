@@ -1,0 +1,14 @@
+{
+  "name": "agentic-development",
+  "owner": {
+    "name": "hsinyu-chen"
+  },
+  "description": "Claude Code plugins for agentic development workflows.",
+  "plugins": [
+    {
+      "name": "review",
+      "source": "./plugins/review",
+      "description": "Read-only review subagents (proposal-review, diff-review, self-review) and the shared rules they apply."
+    }
+  ]
+}
