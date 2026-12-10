@@ -18,7 +18,7 @@ Shared rules in `plugins/review/shared/`:
 |---|---|---|---|
 | `review-discipline.md` | read-only, base branch, common review discipline | yes | no |
 | `evidence.md` | reading evidence, confidence tags | yes | yes |
-| `engineering-principles.md` | DRY, SOLID, single source of truth for lists, shared components, shape before minimal diff | yes | yes |
+| `engineering-principles.md` | DRY, SOLID, single source of truth for lists, shared components, shape before minimal diff, building on what exists, call-site data and speculative surface | yes | yes |
 | `design-changes.md` | when to stop and ask the user | `proposal-review` | yes |
 | `coordination.md` | the main conversation as coordinator, review checkpoints, explicit model and effort | no | yes |
 

@@ -25,6 +25,8 @@ Registries, exemption lists, mapping tables and test-fixture lists have exactly 
 
 **Shared component**: anything referenced from two or more call sites (import, injection, template reference, global entry point), or extracted in this change in order to be shared: helper functions, global entry points, fragments, shared records or view models, base classes, test helpers and fixtures.
 
+**Callers include users outside the repository** when the code is published for other projects to use: a library's public API, or a framework's extension points such as a hook that applications override or a token they inject their own implementation into. Inside the library's own repository nothing may call such a hook, because it exists for downstream projects. So do not conclude "no caller" from this repository alone: check whether the documentation or contract promises the interface and whether known downstream projects use it. If that cannot be determined, tag it not found instead of treating it as speculative.
+
 Shared components pass the same three yardsticks as business code: doing one thing (SOLID) and existing once (DRY) are the standards; whether the code got smaller is a reference. Measure each one:
 
 0. **Gate 0**
@@ -36,8 +38,8 @@ Shared components pass the same three yardsticks as business code: doing one thi
    - Two responsibilities: a key added for a single caller, a flag that lets a path skip something to work around a bug or a responsibility, "pass null to take another path". [major]
    - Optional parameters may only be natural parameters of the same responsibility (e.g. a click target larger than the focusable element).
    - Policy keys governed by repository rules follow those rules instead of this item.
-2. **Absorbing call-site data**: taking each call site's own labels, ids, copy or attribute values as parameters. These stay at the call site. [major]
-3. **Speculative surface**: parameters, branches or accessors with no caller. List them even when a todo or spec mentions them, so the user can question them. [major]
+2. **Absorbing call-site data** (§7): taking each call site's own labels, ids, copy or attribute values as parameters. [major]
+3. **Speculative surface** (§7): parameters, branches or accessors with no caller. List them even when a todo or spec mentions them, so the user can question them. [major]
 4. **Size** (a reference, not a veto): the shared component's body (excluding doc comments) + all call sites after the change + types, wrappers and registrations added to fit it, compared with before the extraction. Count the "before" with `git show <base>:<path>` instead of estimating. Count production and test code separately.
    - Not getting smaller is not a violation. What matters is whether the change explains why it is split this way and who creates and cleans up what; a missing explanation is [minor].
    - "Under two thirds of the original and at least 8 lines fewer" is likewise only a reference.
@@ -61,4 +63,16 @@ These three moves mean the rule is being skipped:
 
 A minimal diff is right only for off-by-one errors, wrong constants and missing null checks at value boundaries. The test: after the fix the shape is unchanged and only a value or character changed.
 
+The scope of a reshape is the smallest unit whose shape is wrong: reshape that function, class or module, not the whole layer around it.
+
 A reshape proposal may be rejected — that is the user's call — but it must be produced and put forward, stating whether it would trigger reviews by other teams or require additional procedures or monitoring documentation.
+
+## 6. Build on what exists
+
+- Do not reimplement what the framework or an existing library already provides. A deliberate customization is not reinventing the wheel: one made on purpose for an upstream quirk (e.g. globally disabling a fail-fast setting) does not count. The test is whether the framework has a built-in with identical behavior, established by measurement, not by "it looks like boilerplate".
+- When behavior must differ from what a layer provides, customize through its public extension points and replace the smallest piece that needs to change. Do not bypass the layer (calling the layer beneath it directly, or reaching into its internals).
+
+## 7. Call-site data and speculative surface
+
+- Data that belongs to one call site (its labels, ids, copy, attribute values) stays at that call site; do not route it through a shared component as parameters.
+- Do not add parameters, flags, branches or accessors that no caller uses (for published code, callers include outside users as defined in §4).

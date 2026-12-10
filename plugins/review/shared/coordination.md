@@ -9,7 +9,7 @@ When developing with agents, delegate checking, investigation and review to agen
 1. A decision point needs the user's ruling: bring the minimum excerpt that point needs.
 2. Agent reports contradict each other and need quotes to reconcile.
 
-One-line command output (`git status`, `git diff --stat` and the like) is exempt. Work that costs less to do directly than to brief and delegate (a one- or two-line change, a short text edit, a single lookup) stays in the main conversation.
+One-line command output (`git status`, `git diff --stat` and the like) is exempt. Work that costs less to do directly than to brief and delegate (a one- or two-line change, a short text edit, a single lookup) stays in the main conversation. When the result of a lookup leads to a second round (another source, another angle, another repository, a browser), stop and delegate: write the question and the evidence so far into a brief.
 
 - Repository-wide counts reported by parallel agents are snapshots taken at different moments. Recount before using them; if they disagree, state what each reported and the actual count instead of silently overwriting.
 - Delegation does not waive any rule: ask before design changes (`design-changes.md`), surface deviations from the plan, and treat the user as the real reviewer. Subagents hand these to the main conversation, which hands them to the user.

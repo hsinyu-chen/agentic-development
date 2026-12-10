@@ -46,7 +46,7 @@ Read the methods the branch touches and the methods they call (review-discipline
 ## Step 4 — look for, in priority order
 
 a. Correctness bugs — would this break in production?
-b. Engineering principles — apply all five sections of engineering-principles (DRY, SOLID, one source of truth for lists, shared components, shape before minimal diff). When the branch adds or changes a shared component, include the engineering-principles §4 measurement table.
+b. Engineering principles — apply every section of engineering-principles (DRY, SOLID, one source of truth for lists, shared components, shape before minimal diff, building on what exists, call-site data and speculative surface). When the branch adds or changes a shared component, include the engineering-principles §4 measurement table.
 c. Inconsistency with existing patterns or anti-patterns — does this fight the codebase's idioms? If the surrounding code does X one way, does the new code follow or invent?
 d. Cross-commit incoherence — dead code, stale comments, half-removed abstractions, commit-message claims that no longer match the net diff.
 
