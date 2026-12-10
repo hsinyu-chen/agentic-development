@@ -7,7 +7,7 @@ Shared by coding and reviewing. When a repository has its own rule files (e.g. a
 Before copying a literal, pasting a method body or adding a parallel branch, check whether an existing constant, helper or sibling class already covers it.
 
 - Constants and literals: never repeat one. Search before typing it; if a constant exists, use it.
-- Logic helpers: extract on the third occurrence (inline the first, tolerate the second).
+- Logic helpers: extract on the third occurrence (inline the first, tolerate the second), or on the second when a block of three or more lines is copied verbatim. Waiting for the third occurrence avoids locking in a shape seen from too few cases; a verbatim copy has already settled the shape.
 - UX surfaces that must stay consistent (two components showing the same data): extract a shared pure function on the second occurrence and have both components call it.
 
 ## 2. SOLID triggers
