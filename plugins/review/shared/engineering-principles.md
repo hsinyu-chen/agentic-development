@@ -53,7 +53,9 @@ Bracketed tags are severities for review findings. `proposal-review` judges any 
 
 ## 5. Shape before minimal diff
 
-Before fixing a bug or acting on a review finding, answer explicitly: "If this code were written from scratch today, would it have this shape?" If not, the proposal must be a reshape, not a patch around the bug.
+Before fixing a bug, acting on a review finding or making any design proposal, write down the answer to: "If this were built from scratch today, with everything now known, what shape would it have?" A design proposal is anything that puts a choice in front of the user: a new feature or tool, the form a component takes (inside the host process or a separate program, which runtime or framework), an architecture or technology choice. The existing code is a constraint weighed against the from-scratch shape, not the point the options are measured from.
+
+If the current shape is not the from-scratch one, the proposal must be a reshape, not a patch around the problem.
 
 These three moves mean the rule is being skipped:
 
@@ -63,7 +65,7 @@ These three moves mean the rule is being skipped:
 
 A minimal diff is right only for off-by-one errors, wrong constants and missing null checks at value boundaries. The test: after the fix the shape is unchanged and only a value or character changed.
 
-The scope of a reshape is the smallest unit whose shape is wrong: reshape that function, class or module, not the whole layer around it.
+For a bug or review finding, the scope of a reshape is the smallest unit whose shape is wrong: reshape that function, class or module, not the whole layer around it. A design proposal puts its from-scratch shape forward at whatever level it lands, even when that replaces a whole layer.
 
 A reshape proposal may be rejected — that is the user's call — but it must be produced and put forward, stating whether it would trigger reviews by other teams or require additional procedures or monitoring documentation.
 

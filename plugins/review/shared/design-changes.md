@@ -15,7 +15,7 @@ This overrides autonomous mode. Stop and ask the user when any of the following 
 
 **Excuses that do not count:** "it's a workaround but the tests pass", "it's simpler / the diff is smaller", "the user is in autonomous mode so I should decide", "just doing it while I'm here", "the reviewer will probably accept it", "we'll fix it later".
 
-**How to ask**: (1) the situation or obstacle; (2) at least two viable directions, contrasting the workaround with the proper fix; (3) your recommendation and its trade-offs; (4) wait for the user's choice. Do not pre-fill a default, and do not keep making related commits while waiting.
+**How to ask**: (1) the situation or obstacle; (2) the from-scratch shape (engineering-principles §5), then only the other directions you would defend, contrasting any workaround with the proper fix — when only one direction survives, present it alone and name what was ruled out in one line each; never add a weaker option to make it look like a choice; (3) your recommendation and its trade-offs; (4) wait for the user's choice. Do not pre-fill a default, and do not keep making related commits while waiting.
 
 **Ask about the same decision point at most twice**: once for the principle, and once more only if verification produced new facts that overturn its premise. No confirmation by restatement. Points already decided with no new facts are carried out directly; the report says "per decision X". A decision point the user has not seen must still be listed as "point + recommended value + basis" (several can be bundled into one message) even when existing rules imply the answer; wait for the reply before writing it into a brief.
 
