@@ -53,7 +53,7 @@ Bracketed tags are severities for review findings. `proposal-review` judges any 
 
 ## 5. Shape before minimal diff
 
-Before fixing a bug, acting on a review finding or making any design proposal, write down the answer to: "If this were built from scratch today, with everything now known, what shape would it have?" A design proposal is anything that puts a choice in front of the user: a new feature or tool, the form a component takes (inside the host process or a separate program, which runtime or framework), an architecture or technology choice. The existing code is a constraint weighed against the from-scratch shape, not the point the options are measured from.
+Before fixing a bug, acting on a review finding or making any design proposal, write down the answer to: "If this were built from scratch today, with everything now known, what shape would it have?" A design proposal is anything that puts a choice in front of the user: a new feature or tool, an architecture, or a technology choice. The existing code is a constraint weighed against the from-scratch shape, not the point the options are measured from.
 
 If the current shape is not the from-scratch one, the proposal must be a reshape, not a patch around the problem.
 
